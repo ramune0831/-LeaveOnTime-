@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LeaveOnTime</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #0b1120;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-text: #082f49;
+    --ok: #10b981;
+    --warn: #f59e0b;
+    --danger: #f43f5e;
+    --border: #334155;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  body {
+    margin: 0;
+    padding: 12px 14px 32px;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  .container {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0;
+  }
+  .badge {
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+    display: block;
+  }
+  input[type="time"],
+  input[type="text"],
+  input[type="number"] {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    font-size: 1rem;
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+  input[type="time"] {
+    width: 100%;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .summary-box {
+    margin-top: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .summary-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .start-clock {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+    font-variant-numeric: tabular-nums;
+    margin: 2px 0;
+  }
+  .countdown {
+    font-size: 1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .countdown.safe { color: var(--ok); }
+  .countdown.soon { color: var(--warn); }
+  .countdown.over { color: var(--danger); }
+
+  .task-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .task-name {
+    flex: 1;
+    min-width: 0;
+  }
+  .task-min {
+    width: 72px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .unit {
+    font-size: 0.85rem;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .btn {
+    min-height: 44px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-primary {
+    width: 100%;
+    background: var(--accent);
+    color: var(--accent-text);
+    margin-top: 4px;
+  }
+  .btn-del {
+    width: 44px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .tl-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 2px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .tl-row:last-child {
+    border-bottom: none;
+  }
+  .tl-range {
+    color: var(--accent);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .footer-meta {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1 class="title">LeaveOnTime</h1>
+    <span class="badge">MVP</span>
+  </div>
+
+  <div class="card">
+    <label class="label" for="targetTime">出発時刻</label>
+    <input type="time" id="targetTime" value="08:00">
+
+    <div class="summary-box">
+      <div class="summary-sub">支度を開始する時刻</div>
+      <div class="start-clock" id="startClock">--:--</div>
+      <div class="countdown safe" id="countdownText">計算中...</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="label">支度項目（所要時間：分）</span>
+    <div id="taskList"></div>
+    <button type="button" class="btn btn-primary" id="addTaskBtn">＋ 項目を追加</button>
+    <div class="footer-meta" id="totalMinutesText">合計 0 分</div>
+  </div>
+
+  <div class="card">
+    <span class="label">逆算タイムライン</span>
+    <div id="timelineList"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const STORAGE_KEY = 'leaveontime_mvp_state';
+  const DEFAULT_STATE = {
+    targetTime: '08:00',
+    tasks: [
+      { id: 't1', name: '洗顔・歯磨き', minutes: 10 },
+      { id: 't2', name: '着替え・身だしなみ', minutes: 10 },
+      { id: 't3', name: '持ち物確認・戸締まり', minutes: 5 }
+    ]
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(DEFAULT_STATE);
+      const parsed = JSON.parse(raw);
+      return {
+        targetTime: typeof parsed.targetTime === 'string' && parsed.targetTime ? parsed.targetTime : DEFAULT_STATE.targetTime,
+        tasks: Array.isArray(parsed.tasks) && parsed.tasks.length > 0 ? parsed.tasks : structuredClone(DEFAULT_STATE.tasks)
+      };
+    } catch (_) {
+      return structuredClone(DEFAULT_STATE);
+    }
+  }
+
+  let state = loadState();
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {}
+  }
+
+  const targetTimeEl = document.getElementById('targetTime');
+  const taskListEl = document.getElementById('taskList');
+  const timelineListEl = document.getElementById('timelineList');
+  const startClockEl = document.getElementById('startClock');
+  const countdownTextEl = document.getElementById('countdownText');
+  const totalMinutesTextEl = document.getElementById('totalMinutesText');
+
+  targetTimeEl.value = state.targetTime;
+
+  function pad2(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function formatHM(date) {
+    return `${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
+  }
+
+  function getTotalMinutes() {
+    return state.tasks.reduce((sum, t) => sum + Math.max(0, parseInt(t.minutes, 10) || 0), 0);
+  }
+
+  function getTargetDate(now) {
+    const parts = (state.targetTime || '08:00').split(':');
+    const h = parseInt(parts[0], 10);
+    const m = parseInt(parts[1], 10);
+    if (Number.isNaN(h) || Number.isNaN(m)) {
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 8, 0, 0);
+    }
+    const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0);
+    if (target.getTime() < now.getTime() - 12 * 3600 * 1000) {
+      target.setDate(target.getDate() + 1);
+    }
+    return target;
+  }
+
+  function renderTimeline(startDate) {
+    timelineListEl.innerHTML = '';
+    let cursor = new Date(startDate.getTime());
+    state.tasks.forEach((task, idx) => {
+      const mins = Math.max(0, parseInt(task.minutes, 10) || 0);
+      const next = new Date(cursor.getTime() + mins * 60000);
+      const row = document.createElement('div');
+      row.className = 'tl-row';
+
+      const nameSpan = document.createElement('span');
+      nameSpan.textContent = `${task.name.trim() || `項目${idx + 1}`}（${mins}分）`;
+
+      const timeSpan = document.createElement('span');
+      timeSpan.className = 'tl-range';
+      timeSpan.textContent = `${formatHM(cursor)} - ${formatHM(next)}`;
+
+      row.appendChild(nameSpan);
+      row.appendChild(timeSpan);
+      timelineListEl.appendChild(row);
+      cursor = next;
+    });
+  }
+
+  function updateClockAndCountdown() {
+    const now = new Date();
+    const totalMins = getTotalMinutes();
+    const targetDate = getTargetDate(now);
+    const startDate = new Date(targetDate.getTime() - totalMins * 60000);
+
+    startClockEl.textContent = formatHM(startDate);
+    totalMinutesTextEl.textContent = `合計 ${totalMins} 分`;
+    renderTimeline(startDate);
+
+    const diffSec = Math.floor((startDate.getTime() - now.getTime()) / 1000);
+    if (diffSec > 0) {
+      const hours = Math.floor(diffSec / 3600);
+      const mins = Math.floor((diffSec % 3600) / 60);
+      const secs = diffSec % 60;
+      countdownTextEl.className = diffSec <= 300 ? 'countdown soon' : 'countdown safe';
+      countdownTextEl.textContent = hours > 0
+        ? `開始まであと ${hours}時間${mins}分${secs}秒`
+        : `開始まであと ${mins}分${secs}秒`;
+    } else {
+      const overMins = Math.max(1, Math.ceil(Math.abs(diffSec) / 60));
+      countdownTextEl.className = 'countdown over';
+      countdownTextEl.textContent = `開始予定時刻を ${overMins}分 過ぎています`;
+    }
+  }
+
+  function renderTasks() {
+    taskListEl.innerHTML = '';
+    state.tasks.forEach((task, index) => {
+      const row = document.createElement('div');
+      row.className = 'task-item';
+
+      const nameInput = document.createElement('input');
+      nameInput.type = 'text';
+      nameInput.className = 'task-name';
+      nameInput.value = task.name;
+      nameInput.placeholder = '支度内容';
+      nameInput.addEventListener('input', (e) => {
+        state.tasks[index].name = e.target.value;
+        saveState();
+        updateClockAndCountdown();
+      });
+
+      const minInput = document.createElement('input');
+      minInput.type = 'number';
+      minInput.className = 'task-min';
+      minInput.min = '0';
+      minInput.max = '999';
+      minInput.inputMode = 'numeric';
+      minInput.value = String(task.minutes);
+      minInput.addEventListener('input', (e) => {
+        const val = Math.max(0, parseInt(e.target.value, 10) || 0);
+        state.tasks[index].minutes = val;
+        saveState();
+        updateClockAndCountdown();
+      });
+
+      const unitSpan = document.createElement('span');
+      unitSpan.className = 'unit';
+      unitSpan.textContent = '分';
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn btn-del';
+      delBtn.textContent = '×';
+      delBtn.setAttribute('aria-label', '削除');
+      delBtn.addEventListener('click', () => {
+        if (state.tasks.length <= 1) {
+          state.tasks[0] = { id: `t_${Date.now()}`, name: '', minutes: 5 };
+        } else {
+          state.tasks.splice(index, 1);
+        }
+        saveState();
+        renderTasks();
+      });
+
+      row.appendChild(nameInput);
+      row.appendChild(minInput);
+      row.appendChild(unitSpan);
+      row.appendChild(delBtn);
+      taskListEl.appendChild(row);
+    });
+    updateClockAndCountdown();
+  }
+
+  document.getElementById('addTaskBtn').addEventListener('click', () => {
+    state.tasks.push({
+      id: `t_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      name: '',
+      minutes: 5
+    });
+    saveState();
+    renderTasks();
+  });
+
+  targetTimeEl.addEventListener('change', (e) => {
+    if (e.target.value) {
+      state.targetTime = e.target.value;
+      saveState();
+      updateClockAndCountdown();
+    }
+  });
+
+  renderTasks();
+  setInterval(updateClockAndCountdown, 1000);
+})();
+</script>
+</body>
+</html>
