@@ -25,7 +25,7 @@
   }
   body {
     margin: 0;
-    padding: 12px 14px 36px;
+    padding: 12px 14px 40px;
     background: var(--bg);
     color: var(--text);
     line-height: 1.45;
@@ -38,12 +38,20 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     margin-bottom: 12px;
+  }
+  .title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
   }
   .title {
     font-size: 1.15rem;
     font-weight: 700;
     margin: 0;
+    white-space: nowrap;
   }
   .badge {
     font-size: 0.72rem;
@@ -52,6 +60,25 @@
     background: var(--surface);
     color: var(--muted);
     border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .btn-reset-top {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    min-height: 36px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .btn-reset-top.confirming {
+    background: rgba(244, 63, 94, 0.16);
+    color: var(--danger);
+    border-color: var(--danger);
   }
   .card {
     background: var(--surface);
@@ -81,7 +108,7 @@
     font-size: 0.78rem;
     font-weight: 700;
     cursor: pointer;
-    min-height: 40px;
+    min-height: 44px;
     text-align: center;
   }
   .preset-btn.active {
@@ -98,7 +125,15 @@
     border-radius: 10px;
     font-size: 1rem;
     min-height: 44px;
-    padding: 8px 12px;
+    padding: 8px 10px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  input[type="time"]:focus-visible,
+  input[type="text"]:focus-visible,
+  input[type="number"]:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
   .target-label-input {
     width: 100%;
@@ -127,6 +162,7 @@
     font-size: 0.88rem;
     font-weight: 700;
     cursor: pointer;
+    white-space: nowrap;
   }
   .day-btn.active {
     background: var(--accent);
@@ -135,15 +171,45 @@
   input[type="time"] {
     flex: 1;
     min-width: 0;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 700;
     text-align: center;
   }
   .target-date-hint {
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     color: var(--muted);
     margin-top: 6px;
     text-align: right;
+  }
+  .alert-banner {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: rgba(245, 158, 11, 0.14);
+    color: var(--warn);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+  }
+  .alert-banner.visible {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .alert-switch-btn {
+    background: var(--warn);
+    color: #0f172a;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    min-height: 34px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .buffer-section {
     margin-top: 12px;
@@ -152,21 +218,23 @@
   }
   .buffer-controls {
     display: flex;
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: 8px;
     align-items: center;
   }
   .buffer-presets {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 6px;
-    flex: 1;
+    flex: 1 1 200px;
+    min-width: 0;
   }
   .buffer-btn {
     background: var(--surface-2);
     color: var(--muted);
     border: 1px solid var(--border);
     border-radius: 10px;
-    min-height: 42px;
+    min-height: 44px;
     font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
@@ -184,8 +252,8 @@
     flex-shrink: 0;
   }
   .buffer-min {
-    width: 64px;
-    min-height: 42px;
+    width: 68px;
+    min-height: 44px;
     text-align: right;
     padding: 6px 8px;
     font-variant-numeric: tabular-nums;
@@ -197,6 +265,34 @@
     border-radius: 12px;
     padding: 14px 12px;
     text-align: center;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .summary-box.status-soon {
+    border-color: rgba(245, 158, 11, 0.6);
+  }
+  .summary-box.status-over {
+    border-color: rgba(244, 63, 94, 0.75);
+    background: rgba(244, 63, 94, 0.06);
+  }
+  .status-pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .status-pill.safe {
+    background: rgba(16, 185, 129, 0.16);
+    color: var(--ok);
+  }
+  .status-pill.soon {
+    background: rgba(245, 158, 11, 0.18);
+    color: var(--warn);
+  }
+  .status-pill.over {
+    background: rgba(244, 63, 94, 0.2);
+    color: var(--danger);
   }
   .summary-sub {
     font-size: 0.8rem;
@@ -210,10 +306,13 @@
     font-variant-numeric: tabular-nums;
     margin: 2px 0;
   }
+  .start-clock.is-over {
+    color: var(--danger);
+  }
   .start-date-tag {
     font-size: 0.78rem;
     color: var(--muted);
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
   .countdown {
     font-size: 1rem;
@@ -223,24 +322,65 @@
   .countdown.safe { color: var(--ok); }
   .countdown.soon { color: var(--warn); }
   .countdown.over { color: var(--danger); }
+  .over-detail {
+    display: none;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(244, 63, 94, 0.35);
+    font-size: 0.8rem;
+    color: #fda4af;
+  }
+  .over-detail.visible {
+    display: block;
+  }
 
   .task-item {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     margin-bottom: 8px;
-  }
-  .task-name {
-    flex: 1;
     min-width: 0;
   }
+  .move-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .btn-move {
+    width: 36px;
+    height: 28px;
+    min-height: 28px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .btn-move:disabled {
+    opacity: 0.28;
+    cursor: default;
+  }
+  .task-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 0;
+  }
   .task-min {
-    width: 72px;
+    width: 58px;
+    flex: 0 0 58px;
     text-align: right;
+    padding: 8px 6px;
     font-variant-numeric: tabular-nums;
   }
   .unit {
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     color: var(--muted);
     flex-shrink: 0;
   }
@@ -262,20 +402,24 @@
     margin-top: 4px;
   }
   .btn-del {
-    width: 44px;
+    width: 38px;
+    flex: 0 0 38px;
     background: transparent;
     color: var(--muted);
     border: 1px solid var(--border);
-    flex-shrink: 0;
   }
   .tl-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     padding: 9px 2px;
     border-bottom: 1px solid var(--border);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
+  }
+  .tl-row > span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .tl-row:last-child {
     border-bottom: none;
@@ -292,8 +436,24 @@
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    flex-shrink: 0;
   }
   .tl-row.tl-buffer .tl-range {
+    color: var(--ok);
+  }
+  .tl-day-pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .tl-row.tl-buffer .tl-day-pill {
+    background: rgba(16, 185, 129, 0.16);
     color: var(--ok);
   }
   .footer-meta {
@@ -302,13 +462,29 @@
     color: var(--muted);
     margin-top: 6px;
   }
+  .notify-box {
+    margin-top: 10px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: rgba(148, 163, 184, 0.08);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    font-size: 0.76rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .notify-box strong {
+    color: var(--text);
+  }
 </style>
 </head>
 <body>
 <div class="container">
   <div class="header">
-    <h1 class="title">LeaveOnTime</h1>
-    <span class="badge">v2</span>
+    <div class="title-wrap">
+      <h1 class="title">LeaveOnTime</h1>
+      <span class="badge">v2.9</span>
+    </div>
+    <button type="button" class="btn-reset-top" id="resetBtn">設定リセット</button>
   </div>
 
   <div class="card">
@@ -319,7 +495,8 @@
       <button type="button" class="preset-btn" data-label="病院の予約">病院の予約</button>
       <button type="button" class="preset-btn" data-label="映画開始">映画開始</button>
     </div>
-    <input type="text" id="targetLabel" class="target-label-input" placeholder="目標の名前（例：出発、仕事開始）" maxlength="30">
+    <label class="label" for="targetLabel" style="margin-top:4px;">目標名</label>
+    <input type="text" id="targetLabel" class="target-label-input" placeholder="目標の名前（例：出発、仕事開始）" maxlength="30" aria-label="目標名">
 
     <label class="label" for="targetTime">目標日・目標時刻</label>
     <div class="datetime-row">
@@ -331,6 +508,11 @@
     </div>
     <div class="target-date-hint" id="targetDateHint"></div>
 
+    <div class="alert-banner" id="pastTargetBanner">
+      <span id="pastTargetMsg">目標時刻が過去になっています。日付や時刻を確認してください。</span>
+      <button type="button" class="alert-switch-btn" id="switchTomorrowBtn">明日にする</button>
+    </div>
+
     <div class="buffer-section">
       <span class="label">余裕時間（遅刻防止バッファ）</span>
       <div class="buffer-controls">
@@ -341,17 +523,24 @@
           <button type="button" class="buffer-btn" data-min="15">15分</button>
         </div>
         <div class="buffer-input-wrap">
-          <input type="number" id="bufferMinutes" class="buffer-min" min="0" max="999" inputmode="numeric" value="5" aria-label="余裕時間（分）">
+          <input type="number" id="bufferMinutes" class="buffer-min" min="0" max="999" step="1" inputmode="numeric" value="5" aria-label="余裕時間（分）">
           <span class="unit">分</span>
         </div>
       </div>
     </div>
 
-    <div class="summary-box">
+    <div class="summary-box" id="summaryBox">
+      <span class="status-pill safe" id="statusPill">余裕あり</span>
       <div class="summary-sub" id="summarySub">支度を開始する時刻</div>
       <div class="start-clock" id="startClock">--:--</div>
       <div class="start-date-tag" id="startDateTag"></div>
       <div class="countdown safe" id="countdownText">計算中...</div>
+      <div class="over-detail" id="overDetail"></div>
+    </div>
+
+    <div class="notify-box" id="notifyStatusBox">
+      <div><strong>【通知について】</strong>Capacitor（Androidアプリ）環境では支度開始時刻のローカル通知を自動予約します。ブラウザ単体で開いている場合は画面上のカウントダウン表示のみ（アラーム音・バックグラウンド通知なし）で動作します。</div>
+      <div id="notifyStatusDetail" style="margin-top:4px;"></div>
     </div>
   </div>
 
@@ -373,13 +562,15 @@
   const STORAGE_KEY = 'leaveontime_v2_state';
   const LEGACY_KEYS = ['leaveontime_v1_state', 'leaveontime_mvp_state'];
   const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+  const MIN_MINUTES = 0;
+  const MAX_MINUTES = 999;
 
   function pad2(n) {
     return String(n).padStart(2, '0');
   }
 
   function toDateStr(date) {
-    return `date.getFullYear()-{pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+    return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
   }
 
   function parseDateStr(str) {
@@ -401,25 +592,105 @@
   }
 
   function formatDisplayDate(date) {
-    return `date.getMonth()+1/{date.getDate()}（${WEEKDAYS[date.getDay()]}）`;
+    return `${date.getMonth() + 1}/${date.getDate()}（${WEEKDAYS[date.getDay()]}）`;
+  }
+
+  function formatShortDay(date, todayStr, tomorrowStr) {
+    const ds = toDateStr(date);
+    if (ds === todayStr) return '今日';
+    if (ds === tomorrowStr) return '明日';
+    return `${date.getMonth() + 1}/${date.getDate()}`;
   }
 
   function formatHM(date) {
-    return `pad2(date.getHours()):{pad2(date.getMinutes())}`;
+    return `${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
+  }
+
+  function isValidTimeStr(str) {
+    if (typeof str !== 'string') return false;
+    const m = /^(\d{1,2}):(\d{2})$/.exec(str.trim());
+    if (!m) return false;
+    const h = parseInt(m[1], 10);
+    const min = parseInt(m[2], 10);
+    return h >= 0 && h <= 23 && min >= 0 && min <= 59;
+  }
+
+  function normalizeTimeStr(str, fallback) {
+    if (!isValidTimeStr(str)) return fallback;
+    const m = /^(\d{1,2}):(\d{2})$/.exec(str.trim());
+    return `${pad2(parseInt(m[1], 10))}:${m[2]}`;
+  }
+
+  function sanitizeMinutes(raw) {
+    if (typeof raw === 'number') {
+      if (!Number.isFinite(raw) || !Number.isInteger(raw)) return 0;
+      return Math.max(MIN_MINUTES, Math.min(MAX_MINUTES, raw));
+    }
+    const s = String(raw ?? '').trim();
+    if (!s) return 0;
+    if (!/^\d+$/.test(s)) return 0;
+    const num = Number(s);
+    if (!Number.isFinite(num)) return 0;
+    return Math.max(MIN_MINUTES, Math.min(MAX_MINUTES, num));
   }
 
   function getDefaultState() {
     const now = new Date();
+    const initialTarget = new Date(now.getTime() + 60 * 60000);
+    const rem = initialTarget.getMinutes() % 15;
+    if (rem !== 0) {
+      initialTarget.setMinutes(initialTarget.getMinutes() + (15 - rem));
+    }
+    initialTarget.setSeconds(0, 0);
+
     return {
       targetLabel: '出発',
-      targetDate: toDateStr(now),
-      targetTime: '08:00',
+      targetDate: toDateStr(initialTarget),
+      targetTime: formatHM(initialTarget),
       bufferMinutes: 5,
       tasks: [
         { id: 't1', name: '洗顔・歯磨き', minutes: 10 },
         { id: 't2', name: '着替え・身だしなみ', minutes: 10 },
         { id: 't3', name: '持ち物確認・戸締まり', minutes: 5 }
       ]
+    };
+  }
+
+  function normalizeState(rawObj, fallback) {
+    if (!rawObj || typeof rawObj !== 'object' || Array.isArray(rawObj)) {
+      return fallback;
+    }
+    const validDate = parseDateStr(rawObj.targetDate) ? rawObj.targetDate : fallback.targetDate;
+    const label = typeof rawObj.targetLabel === 'string' && rawObj.targetLabel.trim()
+      ? rawObj.targetLabel.trim().slice(0, 30)
+      : fallback.targetLabel;
+    const tTime = normalizeTimeStr(rawObj.targetTime, fallback.targetTime);
+    const buf = (rawObj.bufferMinutes === undefined || rawObj.bufferMinutes === null)
+      ? fallback.bufferMinutes
+      : sanitizeMinutes(rawObj.bufferMinutes);
+
+    let tasks = fallback.tasks;
+    if (Array.isArray(rawObj.tasks)) {
+      const cleaned = rawObj.tasks
+        .filter((t) => t && typeof t === 'object' && !Array.isArray(t))
+        .map((t, idx) => ({
+          id: typeof t.id === 'string' && t.id.trim() ? t.id.trim() : `t_${idx}_${Date.now()}`,
+          name: typeof t.name === 'string' ? t.name.slice(0, 60) : '',
+          minutes: sanitizeMinutes(t.minutes)
+        }))
+        .filter((t) => !(t.name.trim() === '' && t.minutes === 0));
+
+      if (cleaned.length > 0) {
+        tasks = cleaned;
+      }
+    }
+
+    return {
+      targetLabel: label,
+      targetDate: validDate,
+      targetTime: tTime,
+      bufferMinutes: buf,
+      tasks
     };
   }
 
@@ -435,23 +706,19 @@
       }
       if (!raw) return def;
       const parsed = JSON.parse(raw);
-      const validDate = parseDateStr(parsed.targetDate) ? parsed.targetDate : def.targetDate;
-      const buf = Number.isFinite(Number(parsed.bufferMinutes))
-        ? Math.max(0, Math.min(999, parseInt(parsed.bufferMinutes, 10)))
-        : def.bufferMinutes;
-      return {
-        targetLabel: typeof parsed.targetLabel === 'string' && parsed.targetLabel.trim() ? parsed.targetLabel : def.targetLabel,
-        targetDate: validDate,
-        targetTime: typeof parsed.targetTime === 'string' && /^\d{2}:\d{2}$/.test(parsed.targetTime) ? parsed.targetTime : def.targetTime,
-        bufferMinutes: buf,
-        tasks: Array.isArray(parsed.tasks) && parsed.tasks.length > 0 ? parsed.tasks : def.tasks
-      };
+      return normalizeState(parsed, def);
     } catch (_) {
       return def;
     }
   }
 
   let state = loadState();
+  let lastObservedTodayStr = toDateStr(new Date());
+  let lastScheduledStartKey = '';
+  let lastNotifyMode = 'web-only';
+  let notifyOpSeq = 0;
+  let notifyOpChain = Promise.resolve();
+  let resetConfirmTimer = null;
 
   function saveState() {
     try {
@@ -459,25 +726,37 @@
     } catch (_) {}
   }
 
+  const resetBtn = document.getElementById('resetBtn');
   const presetBtns = Array.from(document.querySelectorAll('.preset-btn'));
   const targetLabelEl = document.getElementById('targetLabel');
   const dayTodayBtn = document.getElementById('dayTodayBtn');
   const dayTomorrowBtn = document.getElementById('dayTomorrowBtn');
   const targetTimeEl = document.getElementById('targetTime');
   const targetDateHintEl = document.getElementById('targetDateHint');
+  const pastTargetBanner = document.getElementById('pastTargetBanner');
+  const pastTargetMsg = document.getElementById('pastTargetMsg');
+  const switchTomorrowBtn = document.getElementById('switchTomorrowBtn');
   const bufferBtns = Array.from(document.querySelectorAll('.buffer-btn'));
   const bufferMinutesEl = document.getElementById('bufferMinutes');
+  const summaryBox = document.getElementById('summaryBox');
+  const statusPill = document.getElementById('statusPill');
   const summarySubEl = document.getElementById('summarySub');
   const startClockEl = document.getElementById('startClock');
   const startDateTagEl = document.getElementById('startDateTag');
   const countdownTextEl = document.getElementById('countdownText');
+  const overDetailEl = document.getElementById('overDetail');
+  const notifyStatusDetail = document.getElementById('notifyStatusDetail');
   const taskListEl = document.getElementById('taskList');
   const timelineListEl = document.getElementById('timelineList');
   const totalMinutesTextEl = document.getElementById('totalMinutesText');
 
-  targetLabelEl.value = state.targetLabel;
-  targetTimeEl.value = state.targetTime;
-  bufferMinutesEl.value = String(state.bufferMinutes);
+  function applyStateToInputs() {
+    targetLabelEl.value = state.targetLabel;
+    targetTimeEl.value = state.targetTime;
+    bufferMinutesEl.value = String(state.bufferMinutes);
+    syncPresetHighlight();
+    syncBufferHighlight();
+  }
 
   function syncPresetHighlight() {
     const current = state.targetLabel.trim();
@@ -492,6 +771,24 @@
     });
   }
 
+  // 深夜0時をまたいで日付が変わった際、元の「今日」指定を新「今日」に追従させる
+  function handleMidnightRollover(now) {
+    const currentTodayStr = toDateStr(now);
+    if (currentTodayStr === lastObservedTodayStr) return;
+
+    const prevTodayStr = lastObservedTodayStr;
+    const prevTomorrowStr = toDateStr(addDays(parseDateStr(prevTodayStr) || now, 1));
+    lastObservedTodayStr = currentTodayStr;
+
+    if (state.targetDate === prevTodayStr) {
+      state.targetDate = currentTodayStr;
+      saveState();
+    } else if (state.targetDate === prevTomorrowStr) {
+      state.targetDate = currentTodayStr;
+      saveState();
+    }
+  }
+
   function syncDayButtons(now) {
     const todayStr = toDateStr(now);
     const tomorrowStr = toDateStr(addDays(now, 1));
@@ -503,29 +800,166 @@
     if (state.targetDate === todayStr) rel = '今日';
     else if (state.targetDate === tomorrowStr) rel = '明日';
     else if (parsed < new Date(now.getFullYear(), now.getMonth(), now.getDate())) rel = '過去の日付';
-    targetDateHintEl.textContent = `目標日：formatDisplayDate(parsed){rel ? `（${rel}）` : ''}`;
+    targetDateHintEl.textContent = `目標日：${formatDisplayDate(parsed)}${rel ? `（${rel}）` : ''}`;
   }
 
   function getTaskMinutes() {
-    return state.tasks.reduce((sum, t) => sum + Math.max(0, parseInt(t.minutes, 10) || 0), 0);
+    return state.tasks.reduce((sum, t) => sum + sanitizeMinutes(t.minutes), 0);
   }
 
   function getTargetDateTime(now) {
     const base = parseDateStr(state.targetDate) || new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const parts = (state.targetTime || '08:00').split(':');
+    const validTime = normalizeTimeStr(state.targetTime, '08:00');
+    const parts = validTime.split(':');
     const h = parseInt(parts[0], 10);
     const m = parseInt(parts[1], 10);
-    if (Number.isNaN(h) || Number.isNaN(m)) {
-      return new Date(base.getFullYear(), base.getMonth(), base.getDate(), 8, 0, 0, 0);
-    }
     return new Date(base.getFullYear(), base.getMonth(), base.getDate(), h, m, 0, 0);
   }
 
-  function renderTimeline(startDate, targetDate, labelText, bufferMins) {
+  // Capacitor（@capacitor/local-notifications）連携用の通知同期フック
+  // ブラウザ単体では予約を行わず、Capacitor環境（window.Capacitor?.Plugins?.LocalNotifications）検出時に通知予約へ接続する
+  async function cancelCapacitorLocalNotification() {
+    const cap = typeof window !== 'undefined' ? window.Capacitor : null;
+    const localNotif = cap && cap.Plugins ? cap.Plugins.LocalNotifications : null;
+    if (!localNotif || typeof localNotif.cancel !== 'function') return;
+    try {
+      await localNotif.cancel({ notifications: [{ id: 1001 }] });
+    } catch (_) {}
+  }
+
+  async function syncCapacitorLocalNotification(startDate) {
+    const cap = typeof window !== 'undefined' ? window.Capacitor : null;
+    const localNotif = cap && cap.Plugins ? cap.Plugins.LocalNotifications : null;
+    if (!localNotif || typeof localNotif.schedule !== 'function') {
+      return { mode: 'web-only' };
+    }
+    try {
+      if (typeof localNotif.checkPermissions === 'function' && typeof localNotif.requestPermissions === 'function') {
+        const perm = await localNotif.checkPermissions();
+        if (perm.display !== 'granted') {
+          const req = await localNotif.requestPermissions();
+          if (req.display !== 'granted') {
+            await cancelCapacitorLocalNotification();
+            return { mode: 'capacitor-denied' };
+          }
+        }
+      }
+      if (typeof localNotif.cancel === 'function') {
+        await localNotif.cancel({ notifications: [{ id: 1001 }] });
+      }
+      await localNotif.schedule({
+        notifications: [{
+          id: 1001,
+          title: `支度開始時刻（${formatHM(startDate)}）`,
+          body: '支度を始める時間です。',
+          schedule: { at: new Date(startDate.getTime()) },
+          sound: undefined
+        }]
+      });
+      return { mode: 'capacitor-scheduled' };
+    } catch (_) {
+      await cancelCapacitorLocalNotification();
+      return { mode: 'capacitor-error' };
+    }
+  }
+
+  function renderNotifyDetail(startDate, labelText) {
+    if (lastNotifyMode === 'capacitor-scheduling') {
+      notifyStatusDetail.textContent = `Android通知を予約中：${formatHM(startDate)}「${labelText}」`;
+    } else if (lastNotifyMode === 'capacitor-scheduled') {
+      notifyStatusDetail.textContent = `Android通知予約済み：${formatHM(startDate)}（支度を始める時間です）`;
+    } else if (lastNotifyMode === 'capacitor-denied') {
+      notifyStatusDetail.textContent = '通知権限がオフのため、Android通知を予約できません。';
+    } else if (lastNotifyMode === 'capacitor-error') {
+      notifyStatusDetail.textContent = `Android通知の予約に失敗したため画面表示のみ：${formatHM(startDate)}「${labelText}」`;
+    } else {
+      notifyStatusDetail.textContent = `支度開始予定：${formatHM(startDate)}「${labelText}」（画面表示のみ／アラーム・通知なし）`;
+    }
+  }
+
+  function enqueueNotifyTask(taskFn) {
+    const seq = ++notifyOpSeq;
+    notifyOpChain = notifyOpChain
+      .then(() => {
+        if (seq !== notifyOpSeq) return null;
+        return taskFn(seq);
+      })
+      .catch(() => null);
+    return notifyOpChain;
+  }
+
+  function retryDeniedNotificationIfNeeded() {
+    if (lastNotifyMode === 'capacitor-denied' && lastScheduledStartKey !== '') {
+      lastScheduledStartKey = '';
+      updateClockAndCountdown();
+    }
+  }
+
+  function syncStartNotification(now, startDate, labelText) {
+    const startKey = String(startDate.getTime());
+    if (startDate.getTime() <= now.getTime()) {
+      if (lastScheduledStartKey !== '') {
+        lastScheduledStartKey = '';
+        enqueueNotifyTask(() => cancelCapacitorLocalNotification());
+      }
+      lastNotifyMode = 'web-only';
+      notifyStatusDetail.textContent = '現在の状態：支度開始予定時刻を過ぎているため画面監視のみ';
+      return;
+    }
+    if (startKey !== lastScheduledStartKey) {
+      lastScheduledStartKey = startKey;
+      const cap = typeof window !== 'undefined' ? window.Capacitor : null;
+      const hasCapacitorNotif = Boolean(cap && cap.Plugins && cap.Plugins.LocalNotifications && typeof cap.Plugins.LocalNotifications.schedule === 'function');
+      if (hasCapacitorNotif) {
+        lastNotifyMode = 'capacitor-scheduling';
+      }
+      const scheduledDateCopy = new Date(startDate.getTime());
+      enqueueNotifyTask(async (seq) => {
+        const res = await syncCapacitorLocalNotification(scheduledDateCopy);
+        if (!res || seq !== notifyOpSeq || lastScheduledStartKey !== startKey) return;
+        lastNotifyMode = res.mode;
+        renderNotifyDetail(scheduledDateCopy, state.targetLabel.trim() || '目標');
+      });
+    }
+    renderNotifyDetail(startDate, labelText);
+  }
+
+  function buildRangeFragment(startDt, endDt, showDay, prevDayStr, todayStr, tomorrowStr) {
+    const frag = document.createDocumentFragment();
+    const startDayStr = toDateStr(startDt);
+    const endDayStr = toDateStr(endDt);
+
+    if (showDay && startDayStr !== prevDayStr) {
+      const pill = document.createElement('span');
+      pill.className = 'tl-day-pill';
+      pill.textContent = formatShortDay(startDt, todayStr, tomorrowStr);
+      frag.appendChild(pill);
+    }
+    frag.appendChild(document.createTextNode(`${formatHM(startDt)} - `));
+
+    if (showDay && endDayStr !== startDayStr) {
+      const endPill = document.createElement('span');
+      endPill.className = 'tl-day-pill';
+      endPill.textContent = formatShortDay(endDt, todayStr, tomorrowStr);
+      frag.appendChild(endPill);
+    }
+    frag.appendChild(document.createTextNode(formatHM(endDt)));
+    return frag;
+  }
+
+  function renderTimeline(now, startDate, targetDate, labelText, bufferMins) {
     timelineListEl.innerHTML = '';
+    const todayStr = toDateStr(now);
+    const tomorrowStr = toDateStr(addDays(now, 1));
+    const startDayStr = toDateStr(startDate);
+    const targetDayStr = toDateStr(targetDate);
+    const showDay = startDayStr !== targetDayStr || startDayStr !== todayStr;
+
     let cursor = new Date(startDate.getTime());
+    let prevDayStr = '';
+
     state.tasks.forEach((task, idx) => {
-      const mins = Math.max(0, parseInt(task.minutes, 10) || 0);
+      const mins = sanitizeMinutes(task.minutes);
       const next = new Date(cursor.getTime() + mins * 60000);
       const row = document.createElement('div');
       row.className = 'tl-row';
@@ -535,11 +969,12 @@
 
       const timeSpan = document.createElement('span');
       timeSpan.className = 'tl-range';
-      timeSpan.textContent = `${formatHM(cursor)} - ${formatHM(next)}`;
+      timeSpan.appendChild(buildRangeFragment(cursor, next, showDay, prevDayStr, todayStr, tomorrowStr));
 
       row.appendChild(nameSpan);
       row.appendChild(timeSpan);
       timelineListEl.appendChild(row);
+      prevDayStr = toDateStr(next);
       cursor = next;
     });
 
@@ -551,10 +986,11 @@
       bufName.textContent = `余裕時間（${bufferMins}分）`;
       const bufTime = document.createElement('span');
       bufTime.className = 'tl-range';
-      bufTime.textContent = `${formatHM(cursor)} - ${formatHM(bufEnd)}`;
+      bufTime.appendChild(buildRangeFragment(cursor, bufEnd, showDay, prevDayStr, todayStr, tomorrowStr));
       bufRow.appendChild(bufName);
       bufRow.appendChild(bufTime);
       timelineListEl.appendChild(bufRow);
+      prevDayStr = toDateStr(bufEnd);
       cursor = bufEnd;
     }
 
@@ -564,7 +1000,13 @@
     goalName.textContent = `目標：${labelText}`;
     const goalTime = document.createElement('span');
     goalTime.className = 'tl-range';
-    goalTime.textContent = formatHM(targetDate);
+    if (showDay && targetDayStr !== prevDayStr) {
+      const goalPill = document.createElement('span');
+      goalPill.className = 'tl-day-pill';
+      goalPill.textContent = formatShortDay(targetDate, todayStr, tomorrowStr);
+      goalTime.appendChild(goalPill);
+    }
+    goalTime.appendChild(document.createTextNode(formatHM(targetDate)));
     goalRow.appendChild(goalName);
     goalRow.appendChild(goalTime);
     timelineListEl.appendChild(goalRow);
@@ -572,14 +1014,26 @@
 
   function updateClockAndCountdown() {
     const now = new Date();
+    handleMidnightRollover(now);
     syncDayButtons(now);
 
     const labelText = state.targetLabel.trim() || '目標';
     const taskMins = getTaskMinutes();
-    const bufferMins = Math.max(0, parseInt(state.bufferMinutes, 10) || 0);
+    const bufferMins = sanitizeMinutes(state.bufferMinutes);
     const totalMins = taskMins + bufferMins;
     const targetDate = getTargetDateTime(now);
     const startDate = new Date(targetDate.getTime() - totalMins * 60000);
+
+    const diffStartMs = startDate.getTime() - now.getTime();
+    const diffTargetMs = targetDate.getTime() - now.getTime();
+
+    if (diffTargetMs < 0) {
+      const pastMins = Math.max(1, Math.ceil(Math.abs(diffTargetMs) / 60000));
+      pastTargetBanner.classList.add('visible');
+      pastTargetMsg.textContent = `目標時刻（${formatShortDay(targetDate, toDateStr(now), toDateStr(addDays(now, 1)))} ${formatHM(targetDate)}）を ${pastMins}分 過ぎています。`;
+    } else {
+      pastTargetBanner.classList.remove('visible');
+    }
 
     summarySubEl.textContent = `「${labelText}」の支度を開始する時刻`;
     startClockEl.textContent = formatHM(startDate);
@@ -593,29 +1047,75 @@
     startDateTagEl.textContent = `${startDayBadge} 開始 → ${formatHM(targetDate)} ${labelText}`;
 
     totalMinutesTextEl.textContent = `支度 ${taskMins} 分 ＋ 余裕 ${bufferMins} 分 ＝ 合計 ${totalMins} 分`;
-    renderTimeline(startDate, targetDate, labelText, bufferMins);
+    renderTimeline(now, startDate, targetDate, labelText, bufferMins);
+    syncStartNotification(now, startDate, labelText);
 
-    const diffStartSec = Math.floor((startDate.getTime() - now.getTime()) / 1000);
-    const diffTargetSec = Math.floor((targetDate.getTime() - now.getTime()) / 1000);
-
-    if (diffStartSec > 0) {
-      const hours = Math.floor(diffStartSec / 3600);
-      const mins = Math.floor((diffStartSec % 3600) / 60);
-      const secs = diffStartSec % 60;
-      countdownTextEl.className = diffStartSec <= 300 ? 'countdown soon' : 'countdown safe';
+    if (diffStartMs > 0) {
+      const remSec = Math.ceil(diffStartMs / 1000);
+      const isSoon = diffStartMs <= 300000;
+      const hours = Math.floor(remSec / 3600);
+      const mins = Math.floor((remSec % 3600) / 60);
+      const secs = remSec % 60;
+      summaryBox.className = isSoon ? 'summary-box status-soon' : 'summary-box';
+      statusPill.className = isSoon ? 'status-pill soon' : 'status-pill safe';
+      statusPill.textContent = isSoon ? '5分以内' : '余裕あり';
+      startClockEl.className = 'start-clock';
+      countdownTextEl.className = isSoon ? 'countdown soon' : 'countdown safe';
       countdownTextEl.textContent = hours > 0
-        ? `支度開始まであと hours時間{mins}分${secs}秒`
-        : `支度開始まであと mins分{secs}秒`;
-    } else if (diffTargetSec > 0) {
-      const overStartMins = Math.max(1, Math.ceil(Math.abs(diffStartSec) / 60));
-      const remTargetMins = Math.ceil(diffTargetSec / 60);
+        ? `支度開始まであと ${hours}時間${mins}分${secs}秒`
+        : `支度開始まであと ${mins}分${secs}秒`;
+      overDetailEl.className = 'over-detail';
+      overDetailEl.textContent = '';
+    } else if (diffStartMs <= 0 && diffStartMs > -60000 && diffTargetMs > 0) {
+      const remTargetMins = Math.ceil(diffTargetMs / 60000);
+      summaryBox.className = 'summary-box status-soon';
+      statusPill.className = 'status-pill soon';
+      statusPill.textContent = '支度開始時刻';
+      startClockEl.className = 'start-clock';
+      countdownTextEl.className = 'countdown soon';
+      countdownTextEl.textContent = `支度開始時刻です（${labelText}に向けて支度を始めてください）`;
+      overDetailEl.className = 'over-detail visible';
+      overDetailEl.textContent = `現在の状態：支度開始時刻を迎えました（${labelText} ${formatHM(targetDate)} まであと ${remTargetMins}分）`;
+    } else if (diffTargetMs > 0) {
+      const overStartMins = Math.max(1, Math.ceil(Math.abs(diffStartMs) / 60000));
+      const remTargetMins = Math.ceil(diffTargetMs / 60000);
+      summaryBox.className = 'summary-box status-over';
+      statusPill.className = 'status-pill over';
+      statusPill.textContent = '支度開始超過';
+      startClockEl.className = 'start-clock is-over';
       countdownTextEl.className = 'countdown over';
-      countdownTextEl.textContent = `支度開始を overStartMins分超過（{labelText}まであと ${remTargetMins}分）`;
+      countdownTextEl.textContent = `支度開始予定を ${overStartMins}分 過ぎています`;
+      overDetailEl.className = 'over-detail visible';
+      overDetailEl.textContent = `現在の状態：支度中／開始遅れ（${labelText} ${formatHM(targetDate)} まであと ${remTargetMins}分）`;
+    } else if (diffTargetMs <= 0 && diffTargetMs > -60000) {
+      summaryBox.className = 'summary-box status-over';
+      statusPill.className = 'status-pill over';
+      statusPill.textContent = '目標時刻';
+      startClockEl.className = 'start-clock is-over';
+      countdownTextEl.className = 'countdown over';
+      countdownTextEl.textContent = `目標時刻（${labelText}）です`;
+      overDetailEl.className = 'over-detail visible';
+      overDetailEl.textContent = `現在の状態：目標時刻を迎えました`;
     } else {
-      const overTargetMins = Math.max(1, Math.ceil(Math.abs(diffTargetSec) / 60));
+      const overTargetMins = Math.max(1, Math.ceil(Math.abs(diffTargetMs) / 60000));
+      summaryBox.className = 'summary-box status-over';
+      statusPill.className = 'status-pill over';
+      statusPill.textContent = '目標時刻超過';
+      startClockEl.className = 'start-clock is-over';
       countdownTextEl.className = 'countdown over';
       countdownTextEl.textContent = `目標時刻（${labelText}）を ${overTargetMins}分 過ぎています`;
+      overDetailEl.className = 'over-detail visible';
+      overDetailEl.textContent = `現在の状態：目標時刻を過ぎています。「明日」へ切り替えるか時刻を更新してください`;
     }
+  }
+
+  function moveTask(fromIndex, delta) {
+    const toIndex = fromIndex + delta;
+    if (toIndex < 0 || toIndex >= state.tasks.length) return;
+    const item = state.tasks.splice(fromIndex, 1)[0];
+    state.tasks.splice(toIndex, 0, item);
+    saveState();
+    renderTasks();
   }
 
   function renderTasks(focusLast = false) {
@@ -624,13 +1124,42 @@
       const row = document.createElement('div');
       row.className = 'task-item';
 
+      const moveGroup = document.createElement('div');
+      moveGroup.className = 'move-group';
+
+      const upBtn = document.createElement('button');
+      upBtn.type = 'button';
+      upBtn.className = 'btn-move';
+      upBtn.textContent = '▲';
+      upBtn.disabled = index === 0;
+      upBtn.setAttribute('aria-label', '上へ移動');
+      upBtn.addEventListener('click', () => moveTask(index, -1));
+
+      const downBtn = document.createElement('button');
+      downBtn.type = 'button';
+      downBtn.className = 'btn-move';
+      downBtn.textContent = '▼';
+      downBtn.disabled = index === state.tasks.length - 1;
+      downBtn.setAttribute('aria-label', '下へ移動');
+      downBtn.addEventListener('click', () => moveTask(index, 1));
+
+      moveGroup.appendChild(upBtn);
+      moveGroup.appendChild(downBtn);
+
+      const itemLabelBase = task.name.trim() || `支度項目${index + 1}`;
       const nameInput = document.createElement('input');
       nameInput.type = 'text';
       nameInput.className = 'task-name';
       nameInput.value = task.name;
       nameInput.placeholder = '支度内容';
+      nameInput.maxLength = 60;
+      nameInput.setAttribute('aria-label', `${itemLabelBase}の内容`);
       nameInput.addEventListener('input', (e) => {
         state.tasks[index].name = e.target.value;
+        const updatedBase = state.tasks[index].name.trim() || `支度項目${index + 1}`;
+        nameInput.setAttribute('aria-label', `${updatedBase}の内容`);
+        minInput.setAttribute('aria-label', `${updatedBase}の所要時間（分）`);
+        delBtn.setAttribute('aria-label', `${updatedBase}を削除`);
         saveState();
         updateClockAndCountdown();
       });
@@ -638,18 +1167,192 @@
       const minInput = document.createElement('input');
       minInput.type = 'number';
       minInput.className = 'task-min';
-      minInput.min = '0';
-      minInput.max = '999';
+      minInput.min = String(MIN_MINUTES);
+      minInput.max = String(MAX_MINUTES);
+      minInput.step = '1';
       minInput.inputMode = 'numeric';
-      minInput.value = String(task.minutes);
+      minInput.value = String(sanitizeMinutes(task.minutes));
+      minInput.setAttribute('aria-label', `${itemLabelBase}の所要時間（分）`);
+      minInput.addEventListener('focus', () => {
+        minInput.select();
+      });
       minInput.addEventListener('input', (e) => {
-        const val = Math.max(0, parseInt(e.target.value, 10) || 0);
+        const val = sanitizeMinutes(e.target.value);
         state.tasks[index].minutes = val;
+        if (String(e.target.value).includes('-') || Number(e.target.value) > MAX_MINUTES) {
+          e.target.value = String(val);
+        }
         saveState();
         updateClockAndCountdown();
       });
       minInput.addEventListener('blur', (e) => {
-        e.target.value = String(state.tasks[index].minutes);
+        const val = sanitizeMinutes(e.target.value);
+        state.tasks[index].minutes = val;
+        e.target.value = String(val);
+        saveState();
+        updateClockAndCountdown();
       });
 
-      const unitSpan = document.createElement('span')
+      const unitSpan = document.createElement('span');
+      unitSpan.className = 'unit';
+      unitSpan.textContent = '分';
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn btn-del';
+      delBtn.textContent = '×';
+      delBtn.setAttribute('aria-label', `${itemLabelBase}を削除`);
+      delBtn.addEventListener('click', () => {
+        if (state.tasks.length <= 1) {
+          state.tasks[0] = { id: `t_${Date.now()}`, name: '', minutes: 5 };
+        } else {
+          state.tasks.splice(index, 1);
+        }
+        saveState();
+        renderTasks();
+      });
+
+      row.appendChild(moveGroup);
+      row.appendChild(nameInput);
+      row.appendChild(minInput);
+      row.appendChild(unitSpan);
+      row.appendChild(delBtn);
+      taskListEl.appendChild(row);
+
+      if (focusLast && index === state.tasks.length - 1) {
+        nameInput.focus();
+      }
+    });
+    updateClockAndCountdown();
+  }
+
+  function clearResetConfirm() {
+    if (resetConfirmTimer) {
+      clearTimeout(resetConfirmTimer);
+      resetConfirmTimer = null;
+    }
+    resetBtn.classList.remove('confirming');
+    resetBtn.textContent = '設定リセット';
+  }
+
+  resetBtn.addEventListener('click', () => {
+    if (!resetBtn.classList.contains('confirming')) {
+      resetBtn.classList.add('confirming');
+      resetBtn.textContent = 'もう一度押して初期化';
+      resetConfirmTimer = setTimeout(clearResetConfirm, 4000);
+      return;
+    }
+    clearResetConfirm();
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+      for (const k of LEGACY_KEYS) {
+        localStorage.removeItem(k);
+      }
+    } catch (_) {}
+    state = getDefaultState();
+    saveState();
+    applyStateToInputs();
+    renderTasks();
+  });
+
+  switchTomorrowBtn.addEventListener('click', () => {
+    state.targetDate = toDateStr(addDays(new Date(), 1));
+    saveState();
+    updateClockAndCountdown();
+  });
+
+  presetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.targetLabel = btn.dataset.label;
+      targetLabelEl.value = state.targetLabel;
+      syncPresetHighlight();
+      saveState();
+      updateClockAndCountdown();
+    });
+  });
+
+  targetLabelEl.addEventListener('input', (e) => {
+    state.targetLabel = e.target.value;
+    syncPresetHighlight();
+    saveState();
+    updateClockAndCountdown();
+  });
+
+  dayTodayBtn.addEventListener('click', () => {
+    state.targetDate = toDateStr(new Date());
+    saveState();
+    updateClockAndCountdown();
+  });
+
+  dayTomorrowBtn.addEventListener('click', () => {
+    state.targetDate = toDateStr(addDays(new Date(), 1));
+    saveState();
+    updateClockAndCountdown();
+  });
+
+  targetTimeEl.addEventListener('change', (e) => {
+    if (isValidTimeStr(e.target.value)) {
+      state.targetTime = normalizeTimeStr(e.target.value, state.targetTime);
+      saveState();
+      updateClockAndCountdown();
+    }
+  });
+
+  bufferBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.bufferMinutes = sanitizeMinutes(btn.dataset.min);
+      bufferMinutesEl.value = String(state.bufferMinutes);
+      syncBufferHighlight();
+      saveState();
+      updateClockAndCountdown();
+    });
+  });
+
+  bufferMinutesEl.addEventListener('focus', () => {
+    bufferMinutesEl.select();
+  });
+
+  bufferMinutesEl.addEventListener('input', (e) => {
+    const val = sanitizeMinutes(e.target.value);
+    state.bufferMinutes = val;
+    if (String(e.target.value).includes('-') || Number(e.target.value) > MAX_MINUTES) {
+      e.target.value = String(val);
+    }
+    syncBufferHighlight();
+    saveState();
+    updateClockAndCountdown();
+  });
+
+  bufferMinutesEl.addEventListener('blur', (e) => {
+    const val = sanitizeMinutes(e.target.value);
+    state.bufferMinutes = val;
+    e.target.value = String(val);
+    syncBufferHighlight();
+    saveState();
+    updateClockAndCountdown();
+  });
+
+  document.getElementById('addTaskBtn').addEventListener('click', () => {
+    state.tasks.push({
+      id: `t_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      name: '',
+      minutes: 5
+    });
+    saveState();
+    renderTasks(true);
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      retryDeniedNotificationIfNeeded();
+    }
+  });
+  window.addEventListener('focus', retryDeniedNotificationIfNeeded);
+
+  applyStateToInputs();
+  renderTasks();
+  setInterval(updateClockAndCountdown, 1000);
+})();
+</script>
+</body>
+</html>
