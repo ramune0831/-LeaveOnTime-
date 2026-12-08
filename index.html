@@ -116,6 +116,45 @@
     color: var(--accent);
     border-color: var(--accent);
   }
+  .preset-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .preset-edit-toggle {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 999px;
+    padding: 3px 9px;
+    min-height: 28px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .preset-edit-panel {
+    display: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    margin-bottom: 8px;
+  }
+  .preset-edit-panel.open {
+    display: grid;
+  }
+  .preset-edit-input {
+    width: 100%;
+    min-height: 36px;
+    font-size: 0.82rem;
+    padding: 6px 8px;
+    min-width: 0;
+  }
   input[type="time"],
   input[type="text"],
   input[type="number"] {
@@ -475,6 +514,213 @@
   .notify-box strong {
     color: var(--text);
   }
+
+  /* 通知設定・確認カード */
+  .notify-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .notify-card-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin: 0;
+  }
+  .env-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .notify-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .notify-toggle-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .notify-toggle-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .switch-btn {
+    min-width: 74px;
+    min-height: 40px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 0 12px;
+    flex-shrink: 0;
+    background: var(--surface);
+    color: var(--muted);
+  }
+  .switch-btn.is-on {
+    background: var(--ok);
+    color: #052e16;
+    border-color: var(--ok);
+  }
+  .notify-info-grid {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .notify-info-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .notify-info-key {
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .notify-info-val {
+    font-weight: 700;
+    color: var(--text);
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .notify-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn-secondary {
+    flex: 1 1 140px;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 0 10px;
+  }
+  .btn-secondary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* 使い方ガイド */
+  .guide-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+  .guide-step-title {
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .guide-step-desc {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* 通知時刻変更モーダル（狭小画面でも「削除」「キャンセル」「設定」が切れない配置） */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.78);
+    z-index: 1000;
+    padding: 12px;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-backdrop.open {
+    display: flex;
+  }
+  .modal-panel {
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  }
+  .modal-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .modal-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .modal-time-input {
+    width: 100%;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .modal-footer-btns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 12px;
+    width: 100%;
+  }
+  .modal-btn {
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 6px 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    width: 100%;
+  }
+  .modal-btn-delete {
+    background: rgba(244, 63, 94, 0.14);
+    color: #fda4af;
+    border-color: rgba(244, 63, 94, 0.5);
+  }
+  .modal-btn-cancel {
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .modal-btn-save {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
 </style>
 </head>
 <body>
@@ -482,18 +728,27 @@
   <div class="header">
     <div class="title-wrap">
       <h1 class="title">LeaveOnTime</h1>
-      <span class="badge">v2.9</span>
+      <span class="badge">v2.12</span>
     </div>
     <button type="button" class="btn-reset-top" id="resetBtn">設定リセット</button>
   </div>
 
   <div class="card">
-    <span class="label">目標（何時までに終わらせたいですか？）</span>
+    <div class="preset-header-row">
+      <span class="label" style="margin-bottom:0;">目標（何時までに終わらせたいですか？）</span>
+      <button type="button" class="preset-edit-toggle" id="presetEditToggleBtn">目標名を編集</button>
+    </div>
     <div class="preset-grid" id="presetGrid">
-      <button type="button" class="preset-btn" data-label="出発">出発</button>
-      <button type="button" class="preset-btn" data-label="仕事開始">仕事開始</button>
-      <button type="button" class="preset-btn" data-label="病院の予約">病院の予約</button>
-      <button type="button" class="preset-btn" data-label="映画開始">映画開始</button>
+      <button type="button" class="preset-btn" data-index="0">出発</button>
+      <button type="button" class="preset-btn" data-index="1">仕事開始</button>
+      <button type="button" class="preset-btn" data-index="2">病院の予約</button>
+      <button type="button" class="preset-btn" data-index="3">映画開始</button>
+    </div>
+    <div class="preset-edit-panel" id="presetEditPanel" aria-label="4つの目標名の編集">
+      <input type="text" class="preset-edit-input" data-preset-idx="0" maxlength="20" placeholder="目標1" aria-label="目標プリセット1の名前">
+      <input type="text" class="preset-edit-input" data-preset-idx="1" maxlength="20" placeholder="目標2" aria-label="目標プリセット2の名前">
+      <input type="text" class="preset-edit-input" data-preset-idx="2" maxlength="20" placeholder="目標3" aria-label="目標プリセット3の名前">
+      <input type="text" class="preset-edit-input" data-preset-idx="3" maxlength="20" placeholder="目標4" aria-label="目標プリセット4の名前">
     </div>
     <label class="label" for="targetLabel" style="margin-top:4px;">目標名</label>
     <input type="text" id="targetLabel" class="target-label-input" placeholder="目標の名前（例：出発、仕事開始）" maxlength="30" aria-label="目標名">
@@ -554,6 +809,81 @@
   <div class="card">
     <span class="label">逆算タイムライン</span>
     <div id="timelineList"></div>
+  </div>
+
+  <div class="card" id="notifySettingsCard">
+    <div class="notify-card-header">
+      <h2 class="notify-card-title">支度開始時刻の通知設定・確認</h2>
+      <span class="env-pill" id="envBadge">環境確認中</span>
+    </div>
+
+    <div class="notify-toggle-row">
+      <div>
+        <div class="notify-toggle-label">通知のオン・オフ</div>
+        <div class="notify-toggle-sub" id="notifySwitchDesc">支度開始時刻に通知するかどうかを設定します</div>
+      </div>
+      <button type="button" class="switch-btn is-on" id="notifyToggleBtn" aria-pressed="true">ON</button>
+    </div>
+
+    <div class="notify-info-grid">
+      <div class="notify-info-line">
+        <span class="notify-info-key">動作環境</span>
+        <span class="notify-info-val" id="envModeText">-</span>
+      </div>
+      <div class="notify-info-line">
+        <span class="notify-info-key">通知時刻</span>
+        <span class="notify-info-val" id="notifyScheduledTimeText">-</span>
+      </div>
+      <div class="notify-info-line">
+        <span class="notify-info-key">予約・動作状態</span>
+        <span class="notify-info-val" id="notifyStateText">-</span>
+      </div>
+    </div>
+
+    <div class="notify-actions">
+      <button type="button" class="btn-secondary" id="openNotifyTimeModalBtn">通知時刻の確認・変更</button>
+      <button type="button" class="btn-secondary" id="resetCustomNotifyTimeBtn">逆算時刻に戻す</button>
+    </div>
+  </div>
+
+  <div class="card" id="usageGuideCard">
+    <h2 class="notify-card-title" style="margin-bottom:10px;">使い方の説明</h2>
+    <ol class="guide-list">
+      <li>
+        <span class="guide-step-title">1. 目標時刻を決める</span>
+        <span class="guide-step-desc">プリセットや目標名を入力し、「今日／明日」と目標時刻を設定します。</span>
+      </li>
+      <li>
+        <span class="guide-step-title">2. 余裕時間を設定する</span>
+        <span class="guide-step-desc">遅刻防止のバッファ（0分・5分・10分・15分、または任意分数）を指定します。</span>
+      </li>
+      <li>
+        <span class="guide-step-title">3. 支度項目と所要時間を設定する</span>
+        <span class="guide-step-desc">必要な支度内容と所要分数を入力し、追加・削除・上下移動で並び替えます。</span>
+      </li>
+      <li>
+        <span class="guide-step-title">4. 逆算された支度開始時刻を確認する</span>
+        <span class="guide-step-desc">目標時刻から支度と余裕時間を逆算した開始時刻、残り時間、タイムラインを確認します。</span>
+      </li>
+      <li>
+        <span class="guide-step-title">5. 通知について確認する</span>
+        <span class="guide-step-desc">通知のオン・オフや通知時刻の確認・変更を行います。Androidアプリ版ではローカル通知を予約し、ブラウザ版では画面上のカウントダウン表示のみで動作します。</span>
+      </li>
+    </ol>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="notifyTimeModal" role="dialog" aria-modal="true" aria-labelledby="notifyModalTitle">
+  <div class="modal-panel">
+    <h2 class="modal-title" id="notifyModalTitle">通知時刻の確認・変更</h2>
+    <div class="modal-sub" id="notifyModalHint">現在の通知予定時刻を確認・変更できます</div>
+    <label class="label" for="customNotifyTimeInput">通知時刻</label>
+    <input type="time" id="customNotifyTimeInput" class="modal-time-input">
+    <div class="modal-footer-btns">
+      <button type="button" class="modal-btn modal-btn-delete" id="modalDeleteBtn">削除</button>
+      <button type="button" class="modal-btn modal-btn-cancel" id="modalCancelBtn">キャンセル</button>
+      <button type="button" class="modal-btn modal-btn-save" id="modalSaveBtn">設定</button>
+    </div>
   </div>
 </div>
 
@@ -644,10 +974,13 @@
     initialTarget.setSeconds(0, 0);
 
     return {
+      presetLabels: ['出発', '仕事開始', '病院の予約', '映画開始'],
       targetLabel: '出発',
       targetDate: toDateStr(initialTarget),
       targetTime: formatHM(initialTarget),
       bufferMinutes: 5,
+      notifyEnabled: true,
+      customNotifyTime: '',
       tasks: [
         { id: 't1', name: '洗顔・歯磨き', minutes: 10 },
         { id: 't2', name: '着替え・身だしなみ', minutes: 10 },
@@ -685,11 +1018,26 @@
       }
     }
 
+    const notifyEnabled = typeof rawObj.notifyEnabled === 'boolean' ? rawObj.notifyEnabled : true;
+    const customNotifyTime = (typeof rawObj.customNotifyTime === 'string' && isValidTimeStr(rawObj.customNotifyTime))
+      ? normalizeTimeStr(rawObj.customNotifyTime, '')
+      : '';
+
+    const defaultPresets = ['出発', '仕事開始', '病院の予約', '映画開始'];
+    const rawPresets = Array.isArray(rawObj.presetLabels) ? rawObj.presetLabels : defaultPresets;
+    const presetLabels = defaultPresets.map((defName, i) => {
+      const candidate = typeof rawPresets[i] === 'string' ? rawPresets[i].trim().slice(0, 20) : '';
+      return candidate || defName;
+    });
+
     return {
+      presetLabels,
       targetLabel: label,
       targetDate: validDate,
       targetTime: tTime,
       bufferMinutes: buf,
+      notifyEnabled,
+      customNotifyTime,
       tasks
     };
   }
@@ -754,14 +1102,36 @@
     targetLabelEl.value = state.targetLabel;
     targetTimeEl.value = state.targetTime;
     bufferMinutesEl.value = String(state.bufferMinutes);
-    syncPresetHighlight();
+    renderPresetButtons();
     syncBufferHighlight();
+  }
+
+  const presetEditToggleBtn = document.getElementById('presetEditToggleBtn');
+  const presetEditPanel = document.getElementById('presetEditPanel');
+  const presetEditInputs = Array.from(document.querySelectorAll('.preset-edit-input'));
+
+  function renderPresetButtons() {
+    presetBtns.forEach((btn) => {
+      const idx = parseInt(btn.dataset.index, 10);
+      const name = state.presetLabels[idx] || `目標${idx + 1}`;
+      btn.textContent = name;
+      btn.dataset.label = name;
+    });
+    presetEditInputs.forEach((inp) => {
+      const idx = parseInt(inp.dataset.presetIdx, 10);
+      if (document.activeElement !== inp) {
+        inp.value = state.presetLabels[idx] || '';
+      }
+    });
+    syncPresetHighlight();
   }
 
   function syncPresetHighlight() {
     const current = state.targetLabel.trim();
     presetBtns.forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.label === current);
+      const idx = parseInt(btn.dataset.index, 10);
+      const name = state.presetLabels[idx] || btn.dataset.label || '';
+      btn.classList.toggle('active', name !== '' && name === current);
     });
   }
 
@@ -863,17 +1233,95 @@
     }
   }
 
-  function renderNotifyDetail(startDate, labelText) {
+  const envBadgeEl = document.getElementById('envBadge');
+  const notifyToggleBtn = document.getElementById('notifyToggleBtn');
+  const notifySwitchDescEl = document.getElementById('notifySwitchDesc');
+  const envModeTextEl = document.getElementById('envModeText');
+  const notifyScheduledTimeTextEl = document.getElementById('notifyScheduledTimeText');
+  const notifyStateTextEl = document.getElementById('notifyStateText');
+  const openNotifyTimeModalBtn = document.getElementById('openNotifyTimeModalBtn');
+  const resetCustomNotifyTimeBtn = document.getElementById('resetCustomNotifyTimeBtn');
+  const notifyTimeModalEl = document.getElementById('notifyTimeModal');
+  const notifyModalHintEl = document.getElementById('notifyModalHint');
+  const customNotifyTimeInputEl = document.getElementById('customNotifyTimeInput');
+  const modalDeleteBtn = document.getElementById('modalDeleteBtn');
+  const modalCancelBtn = document.getElementById('modalCancelBtn');
+  const modalSaveBtn = document.getElementById('modalSaveBtn');
+
+  function isCapacitorAndroidEnv() {
+    const cap = typeof window !== 'undefined' ? window.Capacitor : null;
+    const localNotif = cap && cap.Plugins ? cap.Plugins.LocalNotifications : null;
+    return Boolean(localNotif && typeof localNotif.schedule === 'function');
+  }
+
+  function getEffectiveNotifyDate(now, startDate) {
+    if (!state.customNotifyTime || !isValidTimeStr(state.customNotifyTime)) {
+      return new Date(startDate.getTime());
+    }
+    const parts = normalizeTimeStr(state.customNotifyTime, formatHM(startDate)).split(':');
+    const h = parseInt(parts[0], 10);
+    const m = parseInt(parts[1], 10);
+    return new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate(), h, m, 0, 0);
+  }
+
+  function syncNotifyToggleUI() {
+    const on = Boolean(state.notifyEnabled);
+    notifyToggleBtn.classList.toggle('is-on', on);
+    notifyToggleBtn.setAttribute('aria-pressed', String(on));
+    notifyToggleBtn.textContent = on ? 'ON' : 'OFF';
+    notifySwitchDescEl.textContent = on
+      ? '通知はオンです（指定時刻に通知・表示を行います）'
+      : '通知はオフです（予約を解除し通知しません）';
+  }
+
+  function renderNotifyDetail(notifyDate, labelText, isPast) {
+    const isAndroid = isCapacitorAndroidEnv();
+    envBadgeEl.textContent = isAndroid ? 'Androidアプリ版' : 'ブラウザ版';
+    envModeTextEl.textContent = isAndroid
+      ? 'Androidアプリ版（Capacitor ローカル通知）'
+      : 'ブラウザ版（画面表示のみ・通知なし）';
+
+    const modeSuffix = state.customNotifyTime ? '（個別変更）' : '（支度開始と連動）';
+    const dayPrefix = toDateStr(notifyDate) === toDateStr(new Date())
+      ? '今日'
+      : toDateStr(notifyDate) === toDateStr(addDays(new Date(), 1))
+        ? '明日'
+        : formatDisplayDate(notifyDate);
+    notifyScheduledTimeTextEl.textContent = `${dayPrefix} ${formatHM(notifyDate)} ${modeSuffix}`;
+    resetCustomNotifyTimeBtn.disabled = !state.customNotifyTime;
+
+    if (!state.notifyEnabled) {
+      lastNotifyMode = 'off';
+      notifyStateTextEl.textContent = 'オフ（通知なし）';
+      notifyStatusDetail.textContent = `通知オフ：${formatHM(notifyDate)}「${labelText}」の通知は行いません。`;
+      return;
+    }
+
+    if (isPast) {
+      notifyStateTextEl.textContent = state.customNotifyTime
+        ? '指定時刻経過（過去時刻のため通知なし）'
+        : (isAndroid ? '予定時刻経過（画面監視のみ）' : 'ブラウザ表示（予定時刻経過）');
+      notifyStatusDetail.textContent = state.customNotifyTime
+        ? `現在の状態：個別通知時刻（${dayPrefix} ${formatHM(notifyDate)}）はすでに過ぎているため通知予約しません`
+        : `現在の状態：通知予定時刻（${formatHM(notifyDate)}）を過ぎているため画面監視のみ`;
+      return;
+    }
+
     if (lastNotifyMode === 'capacitor-scheduling') {
-      notifyStatusDetail.textContent = `Android通知を予約中：${formatHM(startDate)}「${labelText}」`;
+      notifyStateTextEl.textContent = 'Android通知を予約中...';
+      notifyStatusDetail.textContent = `Android通知を予約中：${formatHM(notifyDate)}「${labelText}」`;
     } else if (lastNotifyMode === 'capacitor-scheduled') {
-      notifyStatusDetail.textContent = `Android通知予約済み：${formatHM(startDate)}（支度を始める時間です）`;
+      notifyStateTextEl.textContent = 'Android通知予約済み';
+      notifyStatusDetail.textContent = `Android通知予約済み：${formatHM(notifyDate)}（支度を始める時間です）`;
     } else if (lastNotifyMode === 'capacitor-denied') {
+      notifyStateTextEl.textContent = '通知権限オフ（予約不可）';
       notifyStatusDetail.textContent = '通知権限がオフのため、Android通知を予約できません。';
     } else if (lastNotifyMode === 'capacitor-error') {
-      notifyStatusDetail.textContent = `Android通知の予約に失敗したため画面表示のみ：${formatHM(startDate)}「${labelText}」`;
+      notifyStateTextEl.textContent = '予約失敗（画面表示のみ）';
+      notifyStatusDetail.textContent = `Android通知の予約に失敗したため画面表示のみ：${formatHM(notifyDate)}「${labelText}」`;
     } else {
-      notifyStatusDetail.textContent = `支度開始予定：${formatHM(startDate)}「${labelText}」（画面表示のみ／アラーム・通知なし）`;
+      notifyStateTextEl.textContent = 'ブラウザ版（画面表示のみ）';
+      notifyStatusDetail.textContent = `通知予定：${formatHM(notifyDate)}「${labelText}」（ブラウザ版：画面表示のみ／バックグラウンド通知なし）`;
     }
   }
 
@@ -889,39 +1337,49 @@
   }
 
   function retryDeniedNotificationIfNeeded() {
-    if (lastNotifyMode === 'capacitor-denied' && lastScheduledStartKey !== '') {
+    if (state.notifyEnabled && lastNotifyMode === 'capacitor-denied' && lastScheduledStartKey !== '') {
       lastScheduledStartKey = '';
       updateClockAndCountdown();
     }
   }
 
   function syncStartNotification(now, startDate, labelText) {
-    const startKey = String(startDate.getTime());
-    if (startDate.getTime() <= now.getTime()) {
+    const notifyDate = getEffectiveNotifyDate(now, startDate);
+    const isPast = notifyDate.getTime() <= now.getTime();
+
+    if (!state.notifyEnabled) {
+      if (lastScheduledStartKey !== '') {
+        lastScheduledStartKey = '';
+        enqueueNotifyTask(() => cancelCapacitorLocalNotification());
+      }
+      renderNotifyDetail(notifyDate, labelText, isPast);
+      return;
+    }
+
+    const startKey = `${notifyDate.getTime()}|${labelText}`;
+    if (isPast) {
       if (lastScheduledStartKey !== '') {
         lastScheduledStartKey = '';
         enqueueNotifyTask(() => cancelCapacitorLocalNotification());
       }
       lastNotifyMode = 'web-only';
-      notifyStatusDetail.textContent = '現在の状態：支度開始予定時刻を過ぎているため画面監視のみ';
+      renderNotifyDetail(notifyDate, labelText, true);
       return;
     }
     if (startKey !== lastScheduledStartKey) {
       lastScheduledStartKey = startKey;
-      const cap = typeof window !== 'undefined' ? window.Capacitor : null;
-      const hasCapacitorNotif = Boolean(cap && cap.Plugins && cap.Plugins.LocalNotifications && typeof cap.Plugins.LocalNotifications.schedule === 'function');
-      if (hasCapacitorNotif) {
+      if (isCapacitorAndroidEnv()) {
         lastNotifyMode = 'capacitor-scheduling';
       }
-      const scheduledDateCopy = new Date(startDate.getTime());
+      const scheduledDateCopy = new Date(notifyDate.getTime());
       enqueueNotifyTask(async (seq) => {
         const res = await syncCapacitorLocalNotification(scheduledDateCopy);
         if (!res || seq !== notifyOpSeq || lastScheduledStartKey !== startKey) return;
         lastNotifyMode = res.mode;
-        renderNotifyDetail(scheduledDateCopy, state.targetLabel.trim() || '目標');
+        renderNotifyDetail(scheduledDateCopy, state.targetLabel.trim() || '目標', false);
       });
     }
-    renderNotifyDetail(startDate, labelText);
+    renderNotifyDetail(notifyDate, labelText, false);
   }
 
   function buildRangeFragment(startDt, endDt, showDay, prevDayStr, todayStr, tomorrowStr) {
@@ -1261,9 +1719,53 @@
     updateClockAndCountdown();
   });
 
+  presetEditToggleBtn.addEventListener('click', () => {
+    const isOpen = presetEditPanel.classList.toggle('open');
+    presetEditToggleBtn.textContent = isOpen ? '完了' : '目標名を編集';
+    if (isOpen && presetEditInputs[0]) {
+      presetEditInputs[0].focus();
+    }
+  });
+
+  presetEditInputs.forEach((inp) => {
+    inp.addEventListener('input', (e) => {
+      const idx = parseInt(e.target.dataset.presetIdx, 10);
+      const prevName = state.presetLabels[idx] || '';
+      const nextName = e.target.value.slice(0, 20);
+      state.presetLabels[idx] = nextName;
+      const effectiveName = nextName.trim() || `目標${idx + 1}`;
+      if (state.targetLabel.trim() === prevName.trim() || state.targetLabel.trim() === `目標${idx + 1}`) {
+        state.targetLabel = effectiveName;
+        targetLabelEl.value = state.targetLabel;
+      }
+      renderPresetButtons();
+      saveState();
+      updateClockAndCountdown();
+    });
+    inp.addEventListener('blur', (e) => {
+      const idx = parseInt(e.target.dataset.presetIdx, 10);
+      const prevName = state.presetLabels[idx] || '';
+      const defaults = ['出発', '仕事開始', '病院の予約', '映画開始'];
+      const cleaned = e.target.value.trim().slice(0, 20) || defaults[idx] || `目標${idx + 1}`;
+      state.presetLabels[idx] = cleaned;
+      if (
+        state.targetLabel.trim() === prevName.trim() ||
+        state.targetLabel.trim() === `目標${idx + 1}` ||
+        state.targetLabel.trim() === ''
+      ) {
+        state.targetLabel = cleaned;
+        targetLabelEl.value = state.targetLabel;
+      }
+      renderPresetButtons();
+      saveState();
+      updateClockAndCountdown();
+    });
+  });
+
   presetBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.targetLabel = btn.dataset.label;
+      const idx = parseInt(btn.dataset.index, 10);
+      state.targetLabel = state.presetLabels[idx] || btn.dataset.label || '';
       targetLabelEl.value = state.targetLabel;
       syncPresetHighlight();
       saveState();
@@ -1349,6 +1851,77 @@
   });
   window.addEventListener('focus', retryDeniedNotificationIfNeeded);
 
+  function openNotifyTimeModal() {
+    const now = new Date();
+    const taskMins = getTaskMinutes();
+    const bufferMins = sanitizeMinutes(state.bufferMinutes);
+    const targetDate = getTargetDateTime(now);
+    const startDate = new Date(targetDate.getTime() - (taskMins + bufferMins) * 60000);
+    const currentNotify = getEffectiveNotifyDate(now, startDate);
+
+    const dayLabel = toDateStr(startDate) === toDateStr(now)
+      ? '今日'
+      : toDateStr(startDate) === toDateStr(addDays(now, 1))
+        ? '明日'
+        : formatDisplayDate(startDate);
+    customNotifyTimeInputEl.value = state.customNotifyTime || formatHM(currentNotify);
+    notifyModalHintEl.textContent = state.customNotifyTime
+      ? `現在の個別通知時刻：${dayLabel} ${state.customNotifyTime}（過去時刻を指定した場合は通知されません）`
+      : `現在は「${dayLabel} ${formatHM(startDate)}」と連動中です。変更すると${dayLabel}の個別時刻になります。`;
+    notifyTimeModalEl.classList.add('open');
+  }
+
+  function closeNotifyTimeModal() {
+    notifyTimeModalEl.classList.remove('open');
+  }
+
+  notifyToggleBtn.addEventListener('click', () => {
+    state.notifyEnabled = !state.notifyEnabled;
+    syncNotifyToggleUI();
+    saveState();
+    updateClockAndCountdown();
+  });
+
+  openNotifyTimeModalBtn.addEventListener('click', openNotifyTimeModal);
+
+  resetCustomNotifyTimeBtn.addEventListener('click', () => {
+    state.customNotifyTime = '';
+    lastScheduledStartKey = '';
+    saveState();
+    updateClockAndCountdown();
+  });
+
+  modalDeleteBtn.addEventListener('click', () => {
+    state.customNotifyTime = '';
+    state.notifyEnabled = false;
+    lastScheduledStartKey = '';
+    syncNotifyToggleUI();
+    saveState();
+    closeNotifyTimeModal();
+    updateClockAndCountdown();
+  });
+
+  modalCancelBtn.addEventListener('click', closeNotifyTimeModal);
+
+  modalSaveBtn.addEventListener('click', () => {
+    if (isValidTimeStr(customNotifyTimeInputEl.value)) {
+      state.customNotifyTime = normalizeTimeStr(customNotifyTimeInputEl.value, '');
+      state.notifyEnabled = true;
+      lastScheduledStartKey = '';
+      syncNotifyToggleUI();
+      saveState();
+      closeNotifyTimeModal();
+      updateClockAndCountdown();
+    }
+  });
+
+  notifyTimeModalEl.addEventListener('click', (e) => {
+    if (e.target === notifyTimeModalEl) {
+      closeNotifyTimeModal();
+    }
+  });
+
+  syncNotifyToggleUI();
   applyStateToInputs();
   renderTasks();
   setInterval(updateClockAndCountdown, 1000);
