@@ -850,7 +850,7 @@
   <div class="header">
     <div class="title-wrap">
       <h1 class="title">LeaveOnTime</h1>
-      <span class="badge">v2.15</span>
+      <span class="badge">v2.16</span>
     </div>
     <button type="button" class="btn-reset-top" id="resetBtn">設定リセット</button>
   </div>
@@ -1348,12 +1348,12 @@
     return 2000 + (Math.abs(hash) % 8000);
   }
 
-  async function cancelCapacitorLocalNotification() {
+  async function cancelCapacitorLocalNotification(extraIds = []) {
     const cap = typeof window !== 'undefined' ? window.Capacitor : null;
     const localNotif = cap && cap.Plugins ? cap.Plugins.LocalNotifications : null;
     if (!localNotif || typeof localNotif.cancel !== 'function') return;
     try {
-      const idSet = new Set([1001, ...loadSavedNotifIds(), ...scheduledNotifIds]);
+      const idSet = new Set([1001, ...loadSavedNotifIds(), ...scheduledNotifIds, ...extraIds]);
       state.tasks.forEach((t, idx) => {
         idSet.add(taskIdToNotifId(t.id, idx));
       });
@@ -1582,9 +1582,11 @@
     const startKey = `${mainStartDate ? mainStartDate.getTime() : 'off'}|${labelText}|${taskSig}`;
 
     if (!state.notifyEnabled && activeFutureTasks.length === 0) {
-      if (lastScheduledStartKey !== '') {
-        lastScheduledStartKey = '';
-        enqueueNotifyTask(() => cancelCapacitorLocalNotification());
+      const offKey = 'all-off';
+      if (lastScheduledStartKey !== offKey) {
+        lastScheduledStartKey = offKey;
+        const idsSnapshot = Array.from(new Set([...loadSavedNotifIds(), ...scheduledNotifIds]));
+        enqueueNotifyTask(() => cancelCapacitorLocalNotification(idsSnapshot));
       }
       renderNotifyDetail(notifyDate, labelText, isPast, activeTaskCount);
       return;
@@ -1949,7 +1951,11 @@
       return;
     }
     clearResetConfirm();
-    enqueueNotifyTask(() => cancelCapacitorLocalNotification());
+    const idsBeforeReset = new Set([1001, ...loadSavedNotifIds(), ...scheduledNotifIds]);
+    state.tasks.forEach((t, idx) => {
+      idsBeforeReset.add(taskIdToNotifId(t.id, idx));
+    });
+    const resetIdsList = Array.from(idsBeforeReset);
     try {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(SCHEDULED_IDS_KEY);
@@ -1961,6 +1967,7 @@
     lastScheduledStartKey = '';
     state = getDefaultState();
     saveState();
+    enqueueNotifyTask(() => cancelCapacitorLocalNotification(resetIdsList));
     applyStateToInputs();
     renderTasks();
   });
